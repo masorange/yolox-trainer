@@ -2,27 +2,19 @@
 
 # YOLOX Trainer — Face & Document Detection
 
-Adaptation of the **[YOLOX](https://arxiv.org/abs/2107.08430)** framework (Megvii BaseDetection) to train a custom detector for **faces** (`face`) and **identity documents** (`doc_quad`), and export it to **ONNX** for in-browser inference.
-
-The resulting model is consumed by the sister web app **CAMDetector** (React + TypeScript), which runs real-time detection from a webcam.
+Adaptation of the **[YOLOX](https://arxiv.org/abs/2107.08430)** framework (Megvii BaseDetection) to train a custom detector for **faces** (`face`) and **identity documents** (`doc_quad`), and export it to **ONNX** for downstream inference (browser, edge, server — anywhere with an ONNX runtime).
 
 ---
 
 ## TL;DR
 
-> Fine-tune **YOLOX-S** on a custom VOC dataset (derived from MIDV-2020) with 2 classes (`face`, `doc_quad`). Config in `exps/example/custom/yolox_doc_face.py`. Train with `tools/train.py`, export to ONNX with `export_correct_ONNX.py` (which enables `decode_in_inference` so the web client doesn't have to decode boxes), and validate with `compare_models.py`. The final `.onnx` is served to **CAMDetector**.
+> Fine-tune **YOLOX-S** on a custom VOC dataset (derived from MIDV-2020) with 2 classes (`face`, `doc_quad`). Config in `exps/example/custom/yolox_doc_face.py`. Train with `tools/train.py`, export to ONNX with `export_correct_ONNX.py` (which enables `decode_in_inference` so the consumer doesn't have to decode boxes), and validate with `compare_models.py`.
 
 ---
 
-## 1. Project context
+## 1. Scope
 
-This repo covers **only training and export**. Real-time inference happens in a separate repo:
-
-```
-project-root/
-├── yolox-trainer/   ← this repo (training + ONNX export)
-└── cam-detector/    ← React web app (consumes the .onnx)
-```
+This repo covers **only training and ONNX export**. The resulting `.onnx` is a self-contained artifact you can plug into any ONNX-compatible runtime (`onnxruntime`, `onnxruntime-web`, TensorRT, OpenVINO, etc.). Real-time inference clients live outside this repo.
 
 End-to-end flow:
 
@@ -30,11 +22,7 @@ End-to-end flow:
 ┌───────────────┐    ┌────────────┐    ┌───────────────┐    ┌──────────────┐
 │  MIDV-2020    │ →  │ Convert to │ →  │   Training    │ →  │ ONNX Export  │
 │  (download)   │    │  VOC XML   │    │ (fine-tune S) │    │ (.pth → .onnx)│
-└───────────────┘    └────────────┘    └───────────────┘    └──────┬───────┘
-                                                                   ▼
-                                                         ┌───────────────────┐
-                                                         │  CAMDetector web  │
-                                                         └───────────────────┘
+└───────────────┘    └────────────┘    └───────────────┘    └──────────────┘
 ```
 
 ---
@@ -328,17 +316,7 @@ python demo/ONNXRuntime/onnx_inference.py \
 
 ---
 
-## 12. CAMDetector integration
-
-Once the `.onnx` is exported:
-
-1. Copy `yolox_doc_face_fixed.onnx` to `cam-detector/public/`.
-2. Rename it to `yolox_doc_face_decoded.onnx` (the name the app expects).
-3. Run CAMDetector → the webcam opens, inference runs in-browser, and an automatic capture fires when **face + doc_quad** are detected simultaneously with high confidence.
-
----
-
-## 13. Troubleshooting
+## 12. Troubleshooting
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
@@ -351,7 +329,7 @@ Once the `.onnx` is exported:
 
 ---
 
-## 14. Resources
+## 13. Resources
 
 - YOLOX paper: <https://arxiv.org/abs/2107.08430>
 - Upstream repo: <https://github.com/Megvii-BaseDetection/YOLOX>
@@ -364,7 +342,7 @@ Once the `.onnx` is exported:
 
 ---
 
-## 15. Citation
+## 14. Citation
 
 If you use this work in research, please cite the original YOLOX paper:
 
@@ -379,6 +357,6 @@ If you use this work in research, please cite the original YOLOX paper:
 
 ---
 
-## 16. License
+## 15. License
 
 Apache License 2.0 — inherited from the upstream YOLOX project. See [LICENSE](./LICENSE).
