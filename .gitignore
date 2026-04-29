@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.eggs/
+.pytest_cache/
+
+# Model weights / training artifacts
+*.pth
+*.pt
+*.onnx
+*.engine
+YOLOX_outputs/
+
+# Dataset content (keep folder structure via .gitkeep)
+datasets/VOCdevkit/VOC2020/JPEGImages/*
+datasets/VOCdevkit/VOC2020/Annotations/*
+datasets/VOCdevkit/VOC2020/ImageSets/**/*.txt
+datasets/VOCdevkit/annotations_cache/
+!datasets/VOCdevkit/VOC2020/JPEGImages/.gitkeep
+!datasets/VOCdevkit/VOC2020/Annotations/.gitkeep
+!datasets/VOCdevkit/VOC2020/ImageSets/Main/.gitkeep
+
+# Generated demo outputs
+demo_output/*
+!demo_output/.gitkeep
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+
+# Env / virtualenv
+.env
+venv/
+.venv/
